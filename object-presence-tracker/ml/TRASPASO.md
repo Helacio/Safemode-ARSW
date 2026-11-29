@@ -77,14 +77,38 @@ caso los 2 eventos de `V` (mismo lugar que `A`) entran al entrenamiento y `V` ya
 - Modo recomendado mientras tanto: `shadow`. Las limitaciones completas están en
   [`docs/hito3/resumen_para_informe.md`](../../docs/hito3/resumen_para_informe.md).
 
-## 5. Revisar antes de reentrenar: sesión `A-removed-tapado-02`
+## 5. Antes de citar las cifras: qué tan firmes son (medido el 28-nov-2026)
 
-Al mirar los recortes (28-nov-2026), en los eventos `o4` a `o9` los frames 2 y 3 no muestran la cama vacía: algo plano e impreso (se ven un
-código QR y el dibujo de un carro) está pegado a la cámara tapando la zona. El último recorte de esos eventos sí muestra la cama sin la
-mochila. En `o1` los dos recortes guardados salen casi en blanco, así que con las fotos no se puede confirmar qué pasó.
+**Qué se ve en los recortes de la sesión `A-removed-tapado-02`.** En los eventos `o4` a `o9`, los frames 2 y 3 no muestran la cama vacía: hay
+un objeto delante de la cámara (una caja impresa con un código QR y un carro; en `o9`, algo que parece plástico). El último recorte sí
+muestra la cama sin la mochila. En `o1` los dos recortes guardados salen casi en blanco: con las fotos no se puede confirmar qué pasó. En esos
+frames los CSV marcan la zona como visible y cambiada, porque solo se descuenta lo que tapa una persona.
 
-En esos frames los CSV dicen que la zona está **visible y muy cambiada** (en el frame 2, `x2_visible` = 1,0 y `x1_changed` entre 0,49 y 0,99;
-`covered_frames` solo cuenta personas). La etiqueta del evento es `removed`, así que el modelo puede estar aprendiendo «cambio enorme =
-retiro» a partir de un objeto que tapa la cámara, y en un caso así daría una falsa alarma. No se ha medido cuánto influye. Una forma de
-medirlo: copiar los CSV a otra carpeta, quitar allí esos eventos de `events.csv` y `samples.csv`, entrenar con `--data` y `--out` apuntando a
-carpetas aparte y comparar. No edites el dataset original.
+**Comparación** sobre copias de los CSV (el dataset original no se modificó). Falsos retiros sobre los mismos 16 eventos `still`, validación
+cruzada, 30 semillas con el mismo modelo y las mismas 4 señales (la fila «solo sin `o1`» se agregó después de ver la tercera):
+
+| Datos | *pocket* (el elegido) | Regresión logística |
+|---|---|---|
+| Todos | 1 en 23 semillas, 3 en 5, 4 en 2 | 4 |
+| Sin `o4`–`o9` | 1 en 28, 4 en 2 | 4 |
+| Sin `o1` ni `o4`–`o9` | 4 en 13, 5 en 13, 6 en 4 | 4 |
+| Solo sin `o1` | 4 en 28, 5 en 2 | no se midió |
+
+La regla actual da 10 de 16. En las tres primeras filas, los dos modelos detectaron con todas las semillas los 16 retiros que esas tres
+variantes comparten.
+
+- **`o4`–`o9` no explican el resultado.** Sin ellos, con la semilla oficial, queda el mismo único falso retiro (`A-still-persona-01` `o8`) y la
+  misma latencia mediana (2 frames). El umbral sube de 0,5258 a 0,6158, pero quitar 6 retiros al azar también lo deja así de alto o más en 58
+  de 200 intentos. El modelo entrenado sin ellos los detecta a los seis, también en su último frame, con la cama vacía (p entre 0,67 y 0,95).
+- **El objeto delante sigue siendo un punto débil, pero no por esos datos.** El modelo que nunca los vio les da en el frame 2 una p de 0,94 a
+  0,999, más alta que la del modelo actual (0,79 a 0,96). Las 4 señales miden cuánto cambió la zona, no qué hay en ella. Es de esperar una
+  falsa alarma si algo que no es una persona tapa una mochila que sigue ahí, aunque ese caso no se ha capturado y no está probado. Conviene
+  capturarlo como `still` (por ejemplo, escenario `still_objeto_delante`); quizá haga falta además otra señal.
+- **El «1 de 16» depende de `o1`.** Al quitar solo ese evento, el *pocket* pasa a 4 de 16 en 28 de 30 semillas (5 en las otras 2). Quitando los
+  23 retiros de uno en uno, es el único que sube la mediana a 4 o más (con 16 de ellos se queda en 1 y con los otros 6, entre 1,5 y 2,5). La
+  regresión logística, que no depende de la semilla, da 4 de 16 en las tres variantes en que se midió.
+
+**Qué se puede afirmar:** en estas pruebas el modelo tuvo menos falsos retiros que la regla en todas las variantes (como mucho 6 contra 10).
+**Qué no:** que «1 de 16» sea una cifra firme. Si se cita, hay que decir que sin un evento que no se puede verificar sube a 4 de 16. Sigue
+siendo validación cruzada en una sola escena, con el umbral elegido sobre esos mismos datos. El dataset y el modelo del repo no se cambiaron;
+si se quita o no algún evento está por decidir.
