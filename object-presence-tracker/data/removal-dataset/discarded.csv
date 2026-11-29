@@ -1,0 +1,13 @@
+scene,session,run_label,scenario,camera_id,object_id,reason,ts
+A,A-removed-limpio-01,removed,removed_limpio,1,10,DISPLACED_REMOVAL,2026-11-24T18:20:28.327128400Z
+A,A-removed-limpio-01,removed,removed_limpio,1,11,DISPLACED_REMOVAL,2026-11-24T18:21:00.454685900Z
+A,A-removed-tapado-01,removed,removed_tapado,1,1,DISPLACED_REMOVAL,2026-11-24T18:27:00.077730400Z
+A,A-removed-tapado-01,removed,removed_tapado,1,6,DISPLACED_REMOVAL,2026-11-24T18:29:46.860094400Z
+A,A-removed-tapado-01,removed,removed_tapado,1,9,DISPLACED_REMOVAL,2026-11-24T18:30:38.240650600Z
+A,A-removed-tapado-01,removed,removed_tapado,1,10,DISPLACED_REMOVAL,2026-11-24T18:30:46.210319400Z
+A,A-removed-tapado-02,removed,removed_tapado,1,11,DISPLACED_REMOVAL,2026-11-24T18:54:40.192762100Z
+A,A-removed-tapado-02,removed,removed_tapado,1,12,DISPLACED_REMOVAL,2026-11-24T18:54:56.988092700Z
+A,A-still-persona-02,still,still_persona_delante,1,1,DISPLACED_REMOVAL,2026-11-24T19:03:04.406911400Z
+V,V-removed-limpio-01,removed,removed_limpio,1,1,DISPLACED_REMOVAL,2026-11-24T19:39:54.351551900Z
+V,V-removed-limpio-01,removed,removed_limpio,1,3,DISPLACED_REMOVAL,2026-11-24T19:40:32.300557Z
+V,V-removed-limpio-01,removed,removed_limpio,1,5,DISPLACED_REMOVAL,2026-11-24T19:40:56.300619800Z

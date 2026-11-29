@@ -15,7 +15,11 @@ dist/
 build/
 .env
 *.log
-object-presence-tracker/data/
+object-presence-tracker/data/*
+# Del dataset del modelo de verificacion de retiro SOLO van los CSV (numeros). Los recortes (crops/) pueden mostrar personas: no se suben
+!object-presence-tracker/data/removal-dataset/
+object-presence-tracker/data/removal-dataset/*
+!object-presence-tracker/data/removal-dataset/*.csv
 
 # Claude Code y Skills locales
 .claude/skills/

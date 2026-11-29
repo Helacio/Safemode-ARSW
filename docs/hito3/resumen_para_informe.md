@@ -26,8 +26,8 @@ Decisión y alternativas: [`docs/adr/0007-modelo-verificacion-retiro.md`](../adr
 **Fuentes del código (versión final):** `object-presence-tracker/src/main/java/com/safemode/presence/` (`RemovalSampleLog`, `RemovalFeatures`,
 `RemovalClassifier`, `RemovalModelLoader`, `RemovalModelMode`, `RemovalClassifierBenchmark` y cambios mínimos en `ObjectTracker`,
 `RegionFingerprint`, `TrackedObject`), `object-presence-tracker/ml/` (`load_dataset.py`, `models_numpy.py`, `train_removal.py`, `export_model.py`,
-`dataset_summary.py`, pruebas) y `src/test/java/.../Removal*Test.java`. Datos reales: `object-presence-tracker/data/removal-dataset/` (local, fuera
-de git; ver *Ética*).
+`dataset_summary.py`, pruebas) y `src/test/java/.../Removal*Test.java`. Datos reales: `object-presence-tracker/data/removal-dataset/` (los CSV en
+git; los recortes solo en local; ver *Ética*).
 
 ## Los datos
 
@@ -201,8 +201,9 @@ honesta; (c) **reidentificar al dueño por apariencia** (hoy, si el dueño sale 
 ## Ética, datos y privacidad
 
 - El modelo usa **solo 4 números** (señales de brillo de la zona del objeto); **ninguna cara ni identidad**.
-- Se guardan en `object-presence-tracker/data/removal-dataset/` (ignorada por git, no sale a ninguna API): CSV con esos números y recortes de
-  ≤ 320 px **de la zona del objeto** para revisar errores a mano (si alguien tapa la mochila puede verse una mano o parte del cuerpo).
+- Se guardan en `object-presence-tracker/data/removal-dataset/` (no sale a ninguna API): CSV con esos números (en git) y recortes de
+  ≤ 320 px **de la zona del objeto** para revisar errores a mano (ignorados por git; si alguien tapa la mochila puede verse una mano, un brazo o
+  parte de la cara).
 - La descripción de personas con IA externa (que sí envía recortes con caras) se apagó durante todas las capturas y corridas.
 - Las personas que aparecen en las capturas lo saben y consintieron.
 

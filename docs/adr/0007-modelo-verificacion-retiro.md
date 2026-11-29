@@ -121,8 +121,9 @@ medir.
 ## Privacidad
 
 El modelo usa **solo señales numéricas de brillo de la zona del objeto**; ninguna cara ni identidad. Lo que se guarda va a
-`object-presence-tracker/data/removal-dataset/` (ignorada por git, no sale a ninguna API): CSV con números y recortes de ≤ 320 px **de la zona
-del objeto**, solo para revisar errores (si alguien tapa la mochila puede verse una mano o parte del cuerpo). Durante las capturas se apaga la
+`object-presence-tracker/data/removal-dataset/` (no sale a ninguna API): CSV con números (van en git desde el 28-nov-2026) y recortes de
+≤ 320 px **de la zona del objeto** (ignorados por git, el repositorio es público), solo para revisar errores (si alguien tapa la mochila puede
+verse una mano, un brazo o parte de la cara). Durante las capturas se apaga la
 descripción por IA externa (`Remove-Item Env:NVIDIA_API_KEY` en esa terminal). Las personas que salen en las capturas lo saben.
 
 ## Cómo apagarlo

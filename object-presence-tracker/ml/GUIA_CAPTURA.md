@@ -153,10 +153,10 @@ bloque sigue.
 
 ## 8. Privacidad: qué se guarda y dónde
 
-Todo queda en `object-presence-tracker/data/removal-dataset/` (carpeta **ignorada por git**, no se sube al repositorio ni a ninguna
-API): `samples.csv` y `events.csv` (números: señales de brillo de la zona, nombres de sesión y escena), `discarded.csv` (un conteo) y
-`crops/` (recortes de ≤ 320 px **de la zona del objeto**, solo para revisar errores; si alguien tapa la mochila pueden verse una mano o
-parte del cuerpo). El modelo se entrena **solo con 4 números de brillo de la zona del objeto**: ninguna cara ni identidad. Las
+Todo queda en `object-presence-tracker/data/removal-dataset/` y nada sale a ninguna API. **En git van solo los CSV**: `samples.csv` y
+`events.csv` (señales de brillo de la zona, nombres de sesión y escena, hora) y `discarded.csv` (los eventos descartados). La carpeta
+`crops/` **está ignorada por git y no se sube** (el repositorio es público): son recortes de ≤ 320 px **de la zona del objeto**, solo para
+revisar errores, y si alguien tapa la mochila pueden verse una mano, un brazo o parte de la cara. El modelo se entrena **solo con 4 números de brillo de la zona del objeto**: ninguna cara ni identidad. Las
 descripciones por IA externa quedan apagadas durante la captura (sección 2, paso 2).
 
 ## 9. Columnas de los CSV

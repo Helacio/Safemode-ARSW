@@ -8,6 +8,8 @@ reales de tu cámara, integrarlo en el tracker y validarlo. Decisión y alternat
 **hechos y probados**. Resultados, casos por frame y limitaciones: [`docs/hito3/resumen_para_informe.md`](../../docs/hito3/resumen_para_informe.md).
 Modo recomendado: **`shadow`** (por defecto del código: `off`; `active` todavía no).
 
+**¿Vas a seguir el entrenamiento desde otro computador?** Empieza por [`TRASPASO.md`](TRASPASO.md).
+
 ## Mapa de archivos
 
 | Archivo | Para qué |
@@ -23,7 +25,7 @@ Modo recomendado: **`shadow`** (por defecto del código: `off`; `active` todaví
 Del lado de Java (`object-presence-tracker/src/main/java/com/safemode/presence/`): `RemovalSampleLog` (registro de muestras),
 `RemovalFeatures` y `RemovalClassifier` (señales y modelo), `RemovalModelMode` (OFF / SHADOW / ACTIVE), `RemovalModelLoader` (busca y carga el
 modelo **sin hacer fallar nunca al tracker**) y `RemovalClassifierBenchmark`. El modelo entrenado vive en
-`object-presence-tracker/src/main/resources/removal-model/model.json` (todavía no existe: ver su `LEEME.txt`).
+`object-presence-tracker/src/main/resources/removal-model/model.json`.
 
 ## Entorno de Python (una sola vez)
 
@@ -41,7 +43,7 @@ no necesita el entorno (solo la biblioteca estándar).
 
 ```text
 cámara ──► ObjectTracker + RemovalSampleLog ──► data/removal-dataset/*.csv ──► [Fase 3: entrenar] ──► ml/results/model.json
-                (SAFEMODE_REMOVAL_LOG=1)             (fuera de git)                                          │
+                (SAFEMODE_REMOVAL_LOG=1)             (CSV en git)                                            │
                                                                                                              ▼
                           ObjectTracker con SAFEMODE_REMOVAL_MODEL=shadow|active  ◄── ml/export_model.py ──► src/main/resources/removal-model/model.json
                                                                                        (valida, rechaza juguetes y datos sintéticos)
@@ -49,7 +51,7 @@ cámara ──► ObjectTracker + RemovalSampleLog ──► data/removal-datase
 
 1. **Capturar** (tú, con la cámara): sigue `GUIA_CAPTURA.md`. Cada sesión es un bloque con una etiqueta (`removed` o `still`) y un escenario.
 2. **Resumir**: `python object-presence-tracker/ml/dataset_summary.py` (plan mínimo por defecto; `--ideal` para las metas grandes).
-3. **Entrenar** (Fase 3, pendiente): escribe `ml/results/model.json` en el formato de `removal_model.py`.
+3. **Entrenar** (Fase 3): escribe `ml/results/model.json` en el formato de `removal_model.py`.
 4. **Exportar y comprobar**: `python object-presence-tracker/ml/export_model.py export` valida el modelo, lo copia a
    `src/main/resources/removal-model/model.json` (de ahí lo carga el tracker) y genera `src/test/resources/removal-model/trained.cases.csv`
    (200 casos); luego `mvn -pl object-presence-tracker -am test` comprueba que Java da la misma probabilidad que Python (tolerancia 1e-9).
@@ -109,7 +111,7 @@ juguetes y, cuando exista, el modelo de `src/main/resources`), `RemovalModelLoad
 de **juguete** (pesos inventados; el principal de 4 señales, uno MLP 4-6-1 y uno de 8 señales para el tamaño máximo); se regeneran con
 `python object-presence-tracker/ml/export_model.py toy`.
 
-## Entrenamiento (Fase 3): código listo, falta el dato real
+## Entrenamiento (Fase 3)
 
 **Estado:** entrenado el 24-nov-2026 con los 39 eventos reales de la escena A (23 `removed`, 16 `still`); sus resultados están en `results/` (modelo,
 `metrics.json` y 6 figuras) y el modelo elegido está exportado a `src/main/resources/removal-model/model.json`. Los datos sintéticos solo los usan las
