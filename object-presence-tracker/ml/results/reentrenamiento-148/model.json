@@ -1,0 +1,90 @@
+{
+  "format": 1,
+  "kind": "logistic",
+  "features": [
+    "x1_changed",
+    "x2_visible",
+    "x3_changed_soft",
+    "x4_mean_abs_diff"
+  ],
+  "mean": [
+    0.23930966878980892,
+    0.6976531284501062,
+    0.33316451167728234,
+    0.130324008492569
+  ],
+  "std": [
+    0.22816344803490063,
+    0.38740264300619065,
+    0.2890017135395636,
+    0.1116076689285294
+  ],
+  "threshold": 0.5939,
+  "meta": {
+    "trained_at": "2026-11-30T05:34:58+00:00",
+    "seed": 20261124,
+    "model": "svm_lineal",
+    "features_set": "zona",
+    "label_mode": "visible",
+    "recall_target": 0.98,
+    "train_events": {
+      "removed": 46,
+      "still": 102
+    },
+    "train_sessions": [
+      "A-removed-limpio-01",
+      "A-removed-tapado-01",
+      "A-removed-tapado-02",
+      "A-still-persona-01",
+      "A-still-persona-02",
+      "B-removed-disfraz-01",
+      "B-removed-limpio-01",
+      "B-removed-tapado-05",
+      "B-removed-tapado-07",
+      "B-removed-tapado-08",
+      "B-still-detector-01",
+      "B-still-detector-02",
+      "B-still-detector-03",
+      "B-still-luz-02",
+      "B-still-mano-brazo-03",
+      "B-still-mano-brazo-04",
+      "B-still-mano-brazo-05",
+      "B-still-mano-brazo-06",
+      "V-removed-limpio-01"
+    ],
+    "train_scenes": [
+      "A",
+      "B",
+      "V"
+    ],
+    "reserved_scene": "C",
+    "cv": {
+      "folds": 5,
+      "recall": 1.0,
+      "recall_ci": [
+        0.9229238226702192,
+        1.0
+      ],
+      "false_removal_rate": 0.0392156862745098,
+      "false_removal_ci": [
+        0.015353823095438889,
+        0.09652657175875834
+      ],
+      "median_latency_frames": 2.0,
+      "auc": 0.988917306052856
+    },
+    "rule_on_same_events": {
+      "recall": 1.0,
+      "false_removal_rate": 0.6666666666666666
+    }
+  },
+  "logistic": {
+    "weights": [
+      -0.5026195369669394,
+      0.8999885261175894,
+      2.4233769590519576,
+      -0.8151952996693923
+    ],
+    "bias": -0.11828899478226383
+  }
+}
